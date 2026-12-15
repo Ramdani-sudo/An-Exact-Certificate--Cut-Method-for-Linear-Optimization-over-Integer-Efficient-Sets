@@ -1,0 +1,4 @@
+numpy
+scipy>=1.9
+matplotlib>=3.5
+numba

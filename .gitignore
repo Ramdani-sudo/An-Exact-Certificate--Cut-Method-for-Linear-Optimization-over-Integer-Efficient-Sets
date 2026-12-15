@@ -1,0 +1,7 @@
+__pycache__/
+*.asv
+*.pyc
+.venv/
+Programmes_MATLAB/Random/essai_*/
+Programmes_MATLAB/Random/new_binary/
+Programmes_MATLAB/MATLAB/resultats_*/

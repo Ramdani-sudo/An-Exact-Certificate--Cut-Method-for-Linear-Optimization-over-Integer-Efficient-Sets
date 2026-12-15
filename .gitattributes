@@ -1,0 +1,4 @@
+# MATLAB checks the byte-level SHA-256 digests of the experimental inputs.
+* -text
+*.mat binary
+*.pdf binary

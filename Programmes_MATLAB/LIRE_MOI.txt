@@ -1,0 +1,40 @@
+﻿ECCM   |   Guide des programmes MATLAB
+
+Pour lire les résultats sans relancer les calculs, ouvrez S1_runs.csv
+(étude principale), S2_portfolio.csv (portefeuille) ou S9_binary.csv
+(robustesse). Le fichier README.txt décrit les fichiers S1 à S14, les
+tests statistiques et les contrôles indépendants.
+
+Les expériences ont utilisé MATLAB R2022b, Optimization Toolbox et deux
+processus locaux pour les séries aléatoires (Parallel Computing Toolbox).
+Les dossiers Random et MATLAB contiennent chacun leur propre paquet
++calibre. Ne les ajoutez pas ensemble au chemin de recherche de MATLAB.
+Utilisez une session distincte pour le portefeuille. Les commandes qui
+suivent sont facultatives. Lancez une seule étude à la fois.
+
+1. Instances aléatoires et robustesse
+   Sélectionnez Random comme dossier courant dans MATLAB.
+   Pour lancer les quatre méthodes sur les 36 configurations de 30 instances
+   et le contrôle associé, exécutez
+
+       T = etude_complete(2);
+
+   Pour les 180 instances binaires, utilisez un nouveau dossier de sortie
+
+       nom = ['essai_binaire_' datestr(now,'yyyymmdd_HHMMSS')];
+       U = lancer_robustesse(2,nom);
+       [W,F,G] = statistiques_robustesse(nom);
+
+2. Portefeuille
+   Dans une autre session, sélectionnez le sous-dossier MATLAB comme
+   dossier courant. Pour les quatre méthodes aux deux plafonds de temps,
+   exécutez
+
+       lancer_portefeuille('equilibre')
+
+Les commandes ci-dessus écrivent dans de nouveaux dossiers. Les mesures
+d'origine se trouvent dans Random/mesures30, Random/robustesse et les
+fichiers du supplément. Les scripts Python de contrôle et de tracé sont
+décrits dans README.txt. Pour régénérer les figures avec figures.py,
+travaillez sur une copie du dossier complet. Ce script écrit les figures
+dans le dossier parent, à côté de l'article.
